@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>O Imperialismo dos Estados Unidos: Do Brasil ao Mundo — José Wellington</title>
+<meta name="description" content="E-book acadêmico de José Wellington sobre a expansão do poder norte-americano, do Brasil ao mundo. Acesso digital por R$ 15,00 via Pix." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#070b14;
+    --panel:#0c1424;
+    --panel-2:#101b30;
+    --line:#22304a;
+    --ink:#f3efe3;
+    --ink-dim:#aab2c6;
+    --gold:#c8a24a;
+    --gold-bright:#e6c988;
+    --danger:#e5877e;
+    --ok:#7fbf8f;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--void);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  h1,h2,h3{font-family:'Fraunces', serif;font-weight:600;margin:0;}
+  p{color:var(--ink-dim);}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,11,20,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+  .brand{font-family:'Fraunces', serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;}
+  .brand span{color:var(--gold);}
+  nav.links{display:flex;gap:28px;font-size:14px;}
+  nav.links a{text-decoration:none;color:var(--ink-dim);transition:color .2s;}
+  nav.links a:hover, nav.links a:focus-visible{color:var(--gold-bright);}
+  @media (max-width:720px){ nav.links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 80px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:56px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{font-size:clamp(32px,4.6vw,54px);line-height:1.08;letter-spacing:-.01em;margin:14px 0 18px;}
+  .hero .autor{font-size:15px;color:var(--ink-dim);margin-bottom:22px;}
+  .hero .autor b{color:var(--gold-bright);font-weight:600;}
+  .hero p.lead{font-size:17px;max-width:52ch;}
+  .cta-row{display:flex;gap:14px;align-items:center;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:999px;
+    font-family:'Source Sans 3', sans-serif;font-weight:600;font-size:15px;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a1204;box-shadow:0 8px 24px -8px rgba(200,162,74,.55);}
+  .btn-gold:hover{box-shadow:0 10px 30px -6px rgba(200,162,74,.7);}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright);}
+  .price-tag{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--ink-dim);}
+  .price-tag b{color:var(--gold-bright);font-size:16px;}
+
+  /* Signature illustration: map with an expanding gold line */
+  .map-signature{position:relative;aspect-ratio:1/1;max-width:420px;margin:0 auto;}
+  .map-signature svg{width:100%;height:100%;}
+  .reach-path{
+    fill:none;stroke:var(--gold);stroke-width:2;
+    stroke-dasharray:6 8;
+    animation:dash 14s linear infinite;
+    opacity:.85;
+  }
+  .reach-glow{fill:none;stroke:var(--gold-bright);stroke-width:1;filter:blur(1px);opacity:.5;stroke-dasharray:6 8;animation:dash 14s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-500;}}
+  .pin{fill:var(--gold-bright);}
+  @media (prefers-reduced-motion:reduce){ .reach-path,.reach-glow{animation:none;} }
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:76px 0;border-bottom:1px solid var(--line);}
+  .section-head{max-width:640px;margin-bottom:40px;}
+  .section-head h2{font-size:clamp(24px,3vw,32px);margin-top:10px;}
+
+  /* Sobre */
+  .sobre p{font-size:16px;max-width:74ch;margin-bottom:18px;}
+
+  /* Sumário */
+  .toc{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line);}
+  .toc li{
+    display:grid;grid-template-columns:64px 1fr;gap:20px;
+    padding:18px 0;border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .toc .num{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:14px;}
+  .toc .title{font-size:16px;color:var(--ink);}
+  .toc li:hover .title{color:var(--gold-bright);}
+
+  /* Prévia */
+  .preview-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:36px;position:relative;
+  }
+  .preview-card::before{
+    content:"PRÉVIA GRATUITA";
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;
+    color:var(--gold);position:absolute;top:-11px;left:32px;background:var(--void);padding:0 10px;
+  }
+  .preview-card p{color:var(--ink-dim);font-size:15.5px;}
+  .preview-card p:first-of-type::first-letter{
+    font-family:'Fraunces',serif;font-size:52px;line-height:.8;float:left;
+    padding:6px 10px 0 0;color:var(--gold-bright);font-weight:600;
+  }
+  .fade-out{
+    height:70px;margin-top:-70px;position:relative;z-index:1;
+    background:linear-gradient(to bottom, rgba(12,20,36,0), var(--panel));
+  }
+
+  /* Comprar */
+  .buy-card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:40px;max-width:520px;margin:0 auto;
+  }
+  .buy-card h3{font-size:22px;margin-bottom:6px;}
+  .buy-card .sub{font-size:14px;color:var(--ink-dim);margin-bottom:26px;}
+  .field label{display:block;font-size:13px;color:var(--ink-dim);margin-bottom:6px;}
+  .field input{
+    width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);
+    background:var(--void);color:var(--ink);font-size:15px;font-family:inherit;
+  }
+  .field input:focus-visible{outline:2px solid var(--gold);outline-offset:1px;}
+  .field{margin-bottom:16px;}
+  .full{width:100%;justify-content:center;}
+  .msg{font-size:14px;margin-top:14px;display:none;padding:12px 14px;border-radius:10px;}
+  .msg.show{display:block;}
+  .msg.err{background:rgba(229,135,126,.12);color:var(--danger);border:1px solid rgba(229,135,126,.35);}
+  .msg.ok{background:rgba(127,191,143,.12);color:var(--ok);border:1px solid rgba(127,191,143,.35);}
+  .step{display:none;}
+  .step.show{display:block;}
+  .pix-box{text-align:center;margin-top:8px;}
+  .pix-box img{width:220px;height:220px;border-radius:10px;background:#fff;padding:10px;margin:0 auto 16px;display:block;}
+  .copiacola{
+    display:flex;gap:8px;align-items:stretch;margin-bottom:6px;
+  }
+  .copiacola textarea{
+    flex:1;resize:none;height:52px;font-family:'JetBrains Mono',monospace;font-size:11px;
+    background:var(--void);border:1px solid var(--line);border-radius:10px;color:var(--ink-dim);padding:10px;
+  }
+  .copy-btn{white-space:nowrap;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--gold-bright);cursor:pointer;font-family:inherit;font-weight:600;font-size:13px;}
+  .copy-btn:hover{border-color:var(--gold);}
+  .status-line{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--ink-dim);}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);animation:pulse 1.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.35;}50%{opacity:1;}}
+  .success-icon{width:46px;height:46px;border-radius:50%;background:rgba(127,191,143,.15);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--ok);font-size:22px;}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+  .expiry-note{font-size:12.5px;color:var(--ink-dim);margin-top:14px;}
+  .spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(26,18,4,.3);border-top-color:#1a1204;animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  footer{padding:40px 0;text-align:center;}
+  footer p{font-size:13px;color:var(--ink-dim);}
+  footer a{color:var(--gold-bright);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Imperialismo<span>.</span>EUA</a>
+    <nav class="links">
+      <a href="#sobre">Sobre o livro</a>
+      <a href="#sumario">Sumário</a>
+      <a href="#previa">Prévia</a>
+      <a href="#comprar">Comprar</a>
+    </nav>
+    <a href="#comprar" class="btn btn-gold" style="padding:10px 20px;font-size:13px;">Comprar agora</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">E-book acadêmico · PDF digital</p>
+        <h1>O Imperialismo dos Estados Unidos</h1>
+        <p class="autor" style="font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink);">Do Brasil ao Mundo</p>
+        <p class="autor">por <b>José Wellington</b></p>
+        <p class="lead">Uma leitura histórica sobre como os Estados Unidos ampliaram sua capacidade de moldar territórios, economias e decisões políticas de outros povos — da Doutrina Monroe às sanções financeiras do século XXI, passando pelo Brasil, pela América Latina, pela Ásia e pelo Oriente Médio.</p>
+        <div class="cta-row">
+          <a href="#comprar" class="btn btn-gold">Comprar acesso ao PDF</a>
+          <span class="price-tag">Acesso vitalício por <b>R$ 15,00</b></span>
+        </div>
+      </div>
+      <div class="map-signature" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <circle cx="200" cy="200" r="188" fill="none" stroke="#22304a" stroke-width="1"/>
+          <circle cx="200" cy="200" r="140" fill="none" stroke="#22304a" stroke-width="1"/>
+          <path class="reach-glow" d="M120,150 C170,110 230,110 250,150 S330,190 320,240 S260,300 210,280 S130,260 120,150 Z"/>
+          <path class="reach-path" d="M120,150 C170,110 230,110 250,150 S330,190 320,240 S260,300 210,280 S130,260 120,150 Z"/>
+          <circle class="pin" cx="150" cy="170" r="4"/>
+          <circle class="pin" cx="255" cy="150" r="4"/>
+          <circle class="pin" cx="310" cy="235" r="4"/>
+          <circle class="pin" cx="215" cy="278" r="4"/>
+          <circle class="pin" cx="140" cy="230" r="4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <div class="section-head sobre">
+        <p class="eyebrow">Sobre o livro</p>
+        <h2>Uma história das assimetrias de poder</h2>
+      </div>
+      <div class="sobre wrap" style="padding:0;">
+        <p>O tema do imperialismo norte-americano ocupa lugar central na história moderna e contemporânea porque permite observar, ao mesmo tempo, a formação de um grande Estado territorial, a expansão do capitalismo industrial, a competição entre potências e a construção de uma ordem internacional marcada por desigualdades profundas.</p>
+        <p>O livro examina anexações, guerras, ocupações, protetorados, diplomacia coercitiva, influência financeira, controle tecnológico, sanções e presença militar distribuída em escala mundial — do golpe de 1964 no Brasil às bases militares e ao poder do dólar no século XXI.</p>
+        <p>Não é uma condenação sumária nem uma defesa apologética: é um estudo que combina bibliografia reconhecida, documentação histórica e uma narrativa organizada em onze capítulos temáticos, com mapas, charges e gráficos autorais.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sumario">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Sumário</p>
+        <h2>11 capítulos, do Brasil ao mundo</h2>
+      </div>
+      <ol class="toc">
+        <li><span class="num">01</span><span class="title">O que é imperialismo</span></li>
+        <li><span class="num">02</span><span class="title">Os Estados Unidos e o Brasil</span></li>
+        <li><span class="num">03</span><span class="title">A América Latina como área de influência</span></li>
+        <li><span class="num">04</span><span class="title">Expansão territorial dos Estados Unidos</span></li>
+        <li><span class="num">05</span><span class="title">Filipinas e o imperialismo ultramarino</span></li>
+        <li><span class="num">06</span><span class="title">Guerra do Vietnã</span></li>
+        <li><span class="num">07</span><span class="title">Guerra da Coreia</span></li>
+        <li><span class="num">08</span><span class="title">Oriente Médio</span></li>
+        <li><span class="num">09</span><span class="title">Bases militares dos Estados Unidos pelo mundo</span></li>
+        <li><span class="num">10</span><span class="title">Sanções econômicas e influência financeira</span></li>
+        <li><span class="num">11</span><span class="title">O imperialismo dos Estados Unidos no século XXI</span></li>
+      </ol>
+      <p style="margin-top:20px;font-size:14px;">+ Apêndice com cronologia essencial (1823–século XXI), conclusão e referências bibliográficas.</p>
+    </div>
+  </section>
+
+  <section id="previa">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Prévia</p>
+        <h2>As primeiras linhas da Introdução</h2>
+      </div>
+      <div class="preview-card">
+        <p>O tema do imperialismo norte-americano ocupa lugar central na história moderna e contemporânea porque permite observar, ao mesmo tempo, a formação de um grande Estado territorial, a expansão do capitalismo industrial, a competição entre potências e a construção de uma ordem internacional marcada por desigualdades profundas.</p>
+        <p>Falar em "imperialismo dos Estados Unidos" não significa supor um processo único, linear e sempre idêntico a si mesmo. Ao contrário, trata-se de um conjunto mutável de práticas de poder: anexações, guerras, ocupações, protetorados, diplomacia coercitiva, influência financeira, controle tecnológico, sanções e presença militar distribuída em escala mundial...</p>
+      </div>
+      <div class="fade-out"></div>
+    </div>
+  </section>
+
+  <section id="comprar" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="section-head" style="margin:0 auto 40px;text-align:center;max-width:520px;">
+        <p class="eyebrow">Acesso digital</p>
+        <h2>Leia online ou baixe o PDF</h2>
+        <p style="margin-top:10px;">Pagamento único via Pix. Liberação automática assim que o pagamento for confirmado pelo Mercado Pago.</p>
+      </div>
+
+      <div class="buy-card">
+
+        <!-- ETAPA 1: e-mail -->
+        <div class="step show" id="step-email">
+          <h3 id="produto-nome">O Imperialismo dos Estados Unidos: Do Brasil ao Mundo</h3>
+          <p class="sub" id="produto-preco">Acesso completo por R$ 15,00 · pagamento via Pix</p>
+          <div class="field">
+            <label for="email">Seu e-mail (para enviarmos a confirmação)</label>
+            <input type="email" id="email" placeholder="voce@exemplo.com" autocomplete="email" />
+          </div>
+          <button class="btn btn-gold full" id="btn-gerar-pix">Gerar Pix e comprar</button>
+          <div class="msg err" id="msg-erro"></div>
+        </div>
+
+        <!-- ETAPA 2: aguardando pagamento -->
+        <div class="step" id="step-pix">
+          <h3>Pague com Pix para liberar o acesso</h3>
+          <p class="sub">Abra o app do seu banco, escaneie o QR Code ou copie o código abaixo.</p>
+          <div class="pix-box">
+            <img id="qr-img" alt="QR Code Pix" />
+            <div class="copiacola">
+              <textarea id="pix-copia-cola" readonly></textarea>
+              <button class="copy-btn" id="btn-copiar">Copiar</button>
+            </div>
+          </div>
+          <div class="status-line">
+            <span class="dot"></span>
+            <span id="status-texto">Aguardando confirmação do pagamento…</span>
+          </div>
+          <p class="expiry-note">Esta janela verifica o pagamento automaticamente a cada poucos segundos. Não feche a página até a confirmação.</p>
+        </div>
+
+        <!-- ETAPA 3: aprovado -->
+        <div class="step" id="step-sucesso">
+          <div class="success-icon">✓</div>
+          <h3>Pagamento confirmado!</h3>
+          <p class="sub">Seu acesso a <b id="produto-nome-sucesso" style="color:var(--ink);"></b> foi liberado.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" id="link-ler" target="_blank" rel="noopener">Ler online</a>
+            <a class="btn btn-ghost" id="link-baixar">Baixar PDF</a>
+          </div>
+          <p class="expiry-note">Por segurança, estes links expiram em 15 minutos. Se expirarem, atualize esta página — seu acesso continua registrado pelo e-mail informado.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© <span id="ano"></span> José Wellington. Pagamentos processados com segurança pelo Mercado Pago. · <a href="/admin.html">Painel administrativo</a></p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
+
+const stepEmail = document.getElementById('step-email');
+const stepPix = document.getElementById('step-pix');
+const stepSucesso = document.getElementById('step-sucesso');
+const msgErro = document.getElementById('msg-erro');
+const btnGerar = document.getElementById('btn-gerar-pix');
+
+function showStep(step){
+  [stepEmail, stepPix, stepSucesso].forEach(s => s.classList.remove('show'));
+  step.classList.add('show');
+}
+
+function showError(text){
+  msgErro.textContent = text;
+  msgErro.classList.add('show');
+}
+
+let pollTimer = null;
+
+async function gerarPix(){
+  const email = document.getElementById('email').value.trim();
+  msgErro.classList.remove('show');
+  if(!email || !email.includes('@')){
+    showError('Informe um e-mail válido para continuar.');
+    return;
+  }
+  btnGerar.disabled = true;
+  btnGerar.innerHTML = '<span class="spinner"></span> Gerando Pix…';
+  try{
+    const resp = await fetch('/api/create-payment', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email })
+    });
+    const data = await resp.json();
+    if(!resp.ok){ throw new Error(data.error || 'Não foi possível gerar o Pix.'); }
+
+    document.getElementById('qr-img').src = 'data:image/png;base64,' + data.qr_code_base64;
+    document.getElementById('pix-copia-cola').value = data.qr_code;
+
+    localStorage.setItem('imperio_payment_id', data.payment_id);
+    localStorage.setItem('imperio_email', email);
+
+    showStep(stepPix);
+    iniciarPolling(data.payment_id);
+  }catch(err){
+    showError(err.message);
+  }finally{
+    btnGerar.disabled = false;
+    btnGerar.textContent = 'Gerar Pix e comprar';
+  }
+}
+
+function iniciarPolling(paymentId){
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => verificarPagamento(paymentId), 4000);
+  verificarPagamento(paymentId);
+}
+
+async function verificarPagamento(paymentId){
+  try{
+    const resp = await fetch('/api/check-payment?payment_id=' + encodeURIComponent(paymentId));
+    const data = await resp.json();
+    if(!resp.ok){ return; }
+
+    if(data.status === 'approved'){
+      clearInterval(pollTimer);
+      const linkLer = document.getElementById('link-ler');
+      const linkBaixar = document.getElementById('link-baixar');
+      linkLer.href = '/api/download?token=' + encodeURIComponent(data.download_token) + '&mode=view';
+      linkBaixar.href = '/api/download?token=' + encodeURIComponent(data.download_token) + '&mode=download';
+      document.getElementById('produto-nome-sucesso').textContent = data.produto || 'O Imperialismo dos Estados Unidos';
+      showStep(stepSucesso);
+    } else if(data.status === 'rejected' || data.status === 'cancelled'){
+      clearInterval(pollTimer);
+      document.getElementById('status-texto').textContent = 'Pagamento não aprovado. Gere um novo Pix para tentar novamente.';
+    } else {
+      document.getElementById('status-texto').textContent = 'Aguardando confirmação do pagamento…';
+    }
+  }catch(err){
+    // silencioso: tenta de novo no próximo ciclo
+  }
+}
+
+document.getElementById('btn-copiar').addEventListener('click', () => {
+  const el = document.getElementById('pix-copia-cola');
+  el.select();
+  navigator.clipboard.writeText(el.value).then(() => {
+    const btn = document.getElementById('btn-copiar');
+    const original = btn.textContent;
+    btn.textContent = 'Copiado!';
+    setTimeout(() => btn.textContent = original, 1800);
+  });
+});
+
+btnGerar.addEventListener('click', gerarPix);
+
+// Retoma automaticamente se o usuário voltar a esta página com uma compra em andamento.
+window.addEventListener('DOMContentLoaded', () => {
+  const savedId = localStorage.getItem('imperio_payment_id');
+  if(savedId){
+    showStep(stepPix);
+    iniciarPolling(savedId);
+  }
+  carregarConfigPublica();
+});
+
+async function carregarConfigPublica(){
+  try{
+    const resp = await fetch('/api/public-config');
+    if(!resp.ok) return;
+    const cfg = await resp.json();
+    if(cfg.nome_produto){
+      document.getElementById('produto-nome').textContent = cfg.nome_produto;
+    }
+    if(cfg.preco){
+      const preco = Number(cfg.preco).toLocaleString('pt-BR', {minimumFractionDigits:2});
+      document.getElementById('produto-preco').textContent = 'Acesso completo por R$ ' + preco + ' · pagamento via Pix';
+      document.querySelector('.price-tag b').textContent = 'R$ ' + preco;
+    }
+  }catch(err){ /* mantém os valores padrão do HTML */ }
+}
+</script>
+
+</body>
+</html>

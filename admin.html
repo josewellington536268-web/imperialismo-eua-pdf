@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Painel administrativo — Imperialismo EUA</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#070b14;--panel:#0c1424;--line:#22304a;--ink:#f3efe3;--ink-dim:#aab2c6;
+    --gold:#c8a24a;--gold-bright:#e6c988;--danger:#e5877e;--ok:#7fbf8f;--radius:12px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--void);color:var(--ink);font-family:'Source Sans 3',sans-serif;}
+  h1,h2{font-family:'Fraunces',serif;margin:0;}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 24px 80px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin-bottom:24px;}
+  label{display:block;font-size:13px;color:var(--ink-dim);margin-bottom:6px;margin-top:16px;}
+  input{width:100%;padding:11px 13px;border-radius:9px;border:1px solid var(--line);background:var(--void);color:var(--ink);font-size:14px;font-family:inherit;}
+  input:focus-visible{outline:2px solid var(--gold);}
+  button{
+    font-family:inherit;font-weight:600;font-size:14px;padding:11px 22px;border-radius:999px;
+    border:1px solid transparent;cursor:pointer;margin-top:18px;
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a1204;}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink);}
+  .hidden{display:none;}
+  .msg{margin-top:14px;font-size:14px;padding:10px 12px;border-radius:8px;display:none;}
+  .msg.show{display:block;}
+  .msg.ok{background:rgba(127,191,143,.12);color:var(--ok);}
+  .msg.err{background:rgba(229,135,126,.12);color:var(--danger);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);}
+  th{color:var(--ink-dim);font-weight:600;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;}
+  .status-pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;}
+  .status-approved{background:rgba(127,191,143,.15);color:var(--ok);}
+  .status-pending{background:rgba(200,162,74,.15);color:var(--gold-bright);}
+  .status-other{background:rgba(229,135,126,.15);color:var(--danger);}
+  .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+  .logout{font-size:13px;color:var(--ink-dim);cursor:pointer;background:none;border:none;text-decoration:underline;padding:0;margin:0;}
+  .hint{font-size:12.5px;color:var(--ink-dim);margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="tela-login" class="card" style="max-width:380px;margin:60px auto;">
+    <h2>Painel administrativo</h2>
+    <p class="hint" style="margin-top:8px;">Acesso restrito ao proprietário do site.</p>
+    <label for="senha">Senha</label>
+    <input type="password" id="senha" placeholder="Sua senha de administrador" />
+    <button class="btn-gold" id="btn-entrar" style="width:100%;">Entrar</button>
+    <div class="msg err" id="msg-login"></div>
+  </div>
+
+  <div id="tela-admin" class="hidden">
+    <div class="top-row">
+      <h1 style="font-size:26px;">Painel administrativo</h1>
+      <button class="logout" id="btn-sair">Sair</button>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:18px;">Configurações</h2>
+      <p class="hint">Essas informações ficam salvas no servidor (Netlify Blobs) — alterar aqui não exige mexer no código nem republicar o site.</p>
+
+      <label for="nome_produto">Nome do produto</label>
+      <input id="nome_produto" />
+
+      <label for="preco">Preço (R$)</label>
+      <input id="preco" type="number" step="0.01" min="0" />
+
+      <label for="nome_recebedor">Nome do recebedor</label>
+      <input id="nome_recebedor" />
+
+      <label for="pix_key">Chave Pix</label>
+      <input id="pix_key" />
+
+      <label for="access_token">Access Token do Mercado Pago</label>
+      <input id="access_token" placeholder="Cole aqui para alterar (fica mascarado depois de salvo)" />
+      <p class="hint">Encontrado em: Mercado Pago → Seu negócio → Configurações → Credenciais de produção.</p>
+
+      <label for="public_key">Public Key do Mercado Pago</label>
+      <input id="public_key" />
+
+      <label for="webhook_secret">Chave secreta do Webhook (opcional)</label>
+      <input id="webhook_secret" />
+      <p class="hint">Se configurada, deve ser igual à "Assinatura secreta" do webhook cadastrado no painel do Mercado Pago.</p>
+
+      <button class="btn-gold" id="btn-salvar">Salvar configurações</button>
+      <div class="msg" id="msg-config"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="font-size:18px;">Vendas</h2>
+      <p class="hint" id="webhook-url-hint"></p>
+      <table id="tabela-vendas" style="margin-top:14px;">
+        <thead>
+          <tr><th>Comprador</th><th>Data</th><th>Valor</th><th>Status</th></tr>
+        </thead>
+        <tbody id="corpo-vendas">
+          <tr><td colspan="4" class="hint">Carregando…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const telaLogin = document.getElementById('tela-login');
+const telaAdmin = document.getElementById('tela-admin');
+let token = sessionStorage.getItem('admin_token');
+
+function setMsg(el, text, ok){
+  el.textContent = text;
+  el.className = 'msg show ' + (ok ? 'ok' : 'err');
+}
+
+async function autenticar(){
+  const senha = document.getElementById('senha').value;
+  const resp = await fetch('/api/admin-login', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password: senha })
+  });
+  const data = await resp.json();
+  if(!resp.ok){ setMsg(document.getElementById('msg-login'), data.error || 'Falha no login.', false); return; }
+  token = data.token;
+  sessionStorage.setItem('admin_token', token);
+  mostrarPainel();
+}
+
+async function mostrarPainel(){
+  telaLogin.classList.add('hidden');
+  telaAdmin.classList.remove('hidden');
+  document.getElementById('webhook-url-hint').textContent =
+    'URL do webhook para cadastrar no Mercado Pago: ' + window.location.origin + '/api/webhook';
+  await carregarConfig();
+  await carregarVendas();
+}
+
+async function carregarConfig(){
+  const resp = await fetch('/api/admin-config', { headers:{ Authorization: 'Bearer ' + token } });
+  if(resp.status === 401){ deslogar(); return; }
+  const cfg = await resp.json();
+  document.getElementById('nome_produto').value = cfg.nome_produto || '';
+  document.getElementById('preco').value = cfg.preco || '';
+  document.getElementById('nome_recebedor').value = cfg.nome_recebedor || '';
+  document.getElementById('pix_key').value = cfg.pix_key || '';
+  document.getElementById('access_token').value = cfg.access_token || '';
+  document.getElementById('public_key').value = cfg.public_key || '';
+  document.getElementById('webhook_secret').value = cfg.webhook_secret || '';
+}
+
+async function salvarConfig(){
+  const body = {
+    nome_produto: document.getElementById('nome_produto').value,
+    preco: document.getElementById('preco').value,
+    nome_recebedor: document.getElementById('nome_recebedor').value,
+    pix_key: document.getElementById('pix_key').value,
+    access_token: document.getElementById('access_token').value,
+    public_key: document.getElementById('public_key').value,
+    webhook_secret: document.getElementById('webhook_secret').value,
+  };
+  const resp = await fetch('/api/admin-config', {
+    method:'POST', headers:{'Content-Type':'application/json', Authorization:'Bearer ' + token}, body: JSON.stringify(body)
+  });
+  const data = await resp.json();
+  const msgEl = document.getElementById('msg-config');
+  if(!resp.ok){ setMsg(msgEl, data.error || 'Erro ao salvar.', false); return; }
+  setMsg(msgEl, 'Configurações salvas com sucesso.', true);
+  carregarConfig();
+}
+
+function formatarStatus(status){
+  const map = { approved: ['Aprovado','status-approved'], pending: ['Pendente','status-pending'], in_process: ['Em análise','status-pending'] };
+  const [label, cls] = map[status] || [status || 'Desconhecido', 'status-other'];
+  return `<span class="status-pill ${cls}">${label}</span>`;
+}
+
+async function carregarVendas(){
+  const resp = await fetch('/api/admin-sales', { headers:{ Authorization:'Bearer ' + token } });
+  if(resp.status === 401){ deslogar(); return; }
+  const vendas = await resp.json();
+  const corpo = document.getElementById('corpo-vendas');
+  if(!vendas.length){ corpo.innerHTML = '<tr><td colspan="4" class="hint">Nenhuma venda registrada ainda.</td></tr>'; return; }
+  corpo.innerHTML = vendas.map(v => `
+    <tr>
+      <td>${v.email || '—'}</td>
+      <td>${v.criado_em ? new Date(v.criado_em).toLocaleString('pt-BR') : '—'}</td>
+      <td>R$ ${Number(v.valor || 0).toFixed(2)}</td>
+      <td>${formatarStatus(v.status)}</td>
+    </tr>
+  `).join('');
+}
+
+function deslogar(){
+  sessionStorage.removeItem('admin_token');
+  token = null;
+  telaAdmin.classList.add('hidden');
+  telaLogin.classList.remove('hidden');
+}
+
+document.getElementById('btn-entrar').addEventListener('click', autenticar);
+document.getElementById('senha').addEventListener('keydown', e => { if(e.key === 'Enter') autenticar(); });
+document.getElementById('btn-salvar').addEventListener('click', salvarConfig);
+document.getElementById('btn-sair').addEventListener('click', deslogar);
+
+if(token){ mostrarPainel(); }
+</script>
+</body>
+</html>
